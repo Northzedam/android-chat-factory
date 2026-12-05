@@ -4,7 +4,7 @@ These instructions apply to this application repository.
 
 ## Source of truth
 
-Read `app-spec.yml` before changing code. Keep it synchronized with product identity, platform requirements, and artifact naming.
+Read `app-spec.yml` before changing code. Keep it synchronized with product identity, platform requirements, release naming, and delivery policy.
 
 ## Constraints
 
@@ -20,6 +20,9 @@ Read `app-spec.yml` before changing code. Keep it synchronized with product iden
 
 ## Delivery
 
-Use the shared Android Chat Factory workflow. Show progress while working, inspect failed CI logs, correct failures, and do not declare completion until the APK artifact exists.
+Use the shared Android Chat Factory workflow with `upload_artifact: false` for CI. Show progress while working, inspect failed CI logs, and correct failures. Deliver APKs through the verified GitHub Release workflow, not through GitHub Actions artifacts.
+
+Before delivering an APK, increment `versionName`, publish a matching `vX.Y.Z`
+release, download both the APK and its `.sha256` file again, and verify them.
 
 For an existing app, work on `codex/<goal>` and use a pull request unless the user explicitly requests a direct `main` update.

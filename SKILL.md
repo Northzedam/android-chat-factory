@@ -7,13 +7,14 @@ description: Bootstrap, implement, publish, compile, diagnose, and deliver nativ
 
 Use this skill when the user asks to create or continue an Android application through chat, especially when they work only from a phone.
 
-Announce that the Factory is being used and show a textual progress bar. Read `docs/process.md` before bootstrapping or publishing an application. Read `docs/architecture.md` before choosing or changing the application structure. Read `docs/signing.md` whenever application identity, signing, upgrades, releases, or repository visibility are relevant. Read `docs/troubleshooting.md` after any CI failure.
+Announce that the Factory is being used and show a textual progress bar. Read `docs/process.md` before bootstrapping or publishing an application. Read `docs/architecture.md` before choosing or changing the application structure. Read `docs/signing.md` whenever application identity, signing, upgrades, releases, or repository visibility are relevant. Read `docs/releases.md` before delivering an APK. Read `docs/troubleshooting.md` after any CI failure.
 
 ## Required outcome
 
 Do not stop at instructions or source generation. Continue until all authorized in-scope work is complete and one of these outcomes is established:
 
-1. A verified APK artifact exists and its repository, workflow run, commit, and download link are reported.
+1. A verified APK exists as a GitHub Release asset and its repository, workflow
+   run, commit, SHA-256, and direct download link are reported.
 2. A specific external permission or user-only action blocks continuation, and all other work is complete.
 
 ## Golden path
@@ -30,7 +31,10 @@ Do not stop at instructions or source generation. Continue until all authorized 
 10. Use a work branch and pull request for existing production applications. A newly provisioned repository may be bootstrapped directly on `main`.
 11. Monitor the workflow steps. Post progress at meaningful milestones and at least once per minute during active work.
 12. On failure, inspect the failed step and narrow log excerpt, make a concrete correction, then create a new commit. Never rerun an unchanged failure.
-13. Fetch and verify the APK artifact before declaring success.
+13. Keep `upload_artifact: false` in normal CI. GitHub Actions artifacts are not
+    the delivery channel.
+14. Increment `versionName`, publish the matching `vX.Y.Z` GitHub Release, and
+    fetch the APK and checksum again before declaring success.
 
 ## Progress protocol
 
@@ -43,7 +47,7 @@ Use these approximate stages:
 - 80% code published
 - 90% Android SDK and Gradle ready
 - 96% `assembleDebug` running
-- 100% artifact verified
+- 100% published APK verified
 
 Commands that can wait on a network must have bounded waits. If a connector requests Connect, Reconnect, approval, or unavailable permissions, stop and tell the user exactly what action is required.
 
@@ -56,8 +60,11 @@ Commands that can wait on a network must have bounded waits. If a connector requ
 - Declare only necessary Android permissions.
 - Keep secrets out of source and logs.
 - The bundled development key is for personal/debug installation only, never production distribution.
-- Use the Factory workflow instead of copying build setup into each app.
+- Use the Factory workflow for CI and keep Actions artifact upload disabled.
+- Use the release workflow documented in `docs/releases.md` for delivery.
 
 ## Handoff
 
-Report the repository URL, final commit, successful workflow run, artifact expiration, and direct artifact link. Mention repository visibility and whether the APK is development-signed.
+Report the repository URL, final commit, successful CI and release workflow
+runs, SHA-256, and direct Release download link. Mention repository visibility
+and whether the APK is development-signed.

@@ -3,7 +3,7 @@ plugins {
 }
 
 def ciRunNumber = System.getenv('GITHUB_RUN_NUMBER')
-def generatedVersionCode = ciRunNumber != null ? ciRunNumber.toInteger() : 1
+def generatedVersionCode = 1_000_000 + (ciRunNumber != null ? ciRunNumber.toInteger() : 1)
 
 android {
     namespace 'com.northzedam.factorysample'

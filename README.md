@@ -20,8 +20,10 @@ Sistema reproducible para crear, modificar y compilar aplicaciones Android conve
 2. Codex crea una solicitud de provisión autenticada en esta Factory.
 3. GitHub Actions crea e inicializa un repositorio privado.
 4. Codex usa `templates/native-lite`, completa `app-spec.yml` y desarrolla la aplicación.
-5. El repositorio generado llama al workflow reutilizable de esta Factory.
-6. Codex sigue la ejecución, corrige errores y entrega el enlace del APK.
+5. El repositorio generado llama al workflow reutilizable de esta Factory sin
+   guardar artifacts de GitHub Actions.
+6. Codex sigue la ejecución, corrige errores y publica el APK verificado en una
+   GitHub Release.
 
 Ejemplo de directiva:
 
@@ -35,6 +37,8 @@ Ejemplo de directiva:
 - [`build-android.yml`](.github/workflows/build-android.yml): workflow reutilizable central.
 - [`provision-repository.yml`](.github/workflows/provision-repository.yml): creación segura de repositorios desde solicitudes del chat.
 - [`factory-smoke-test.yml`](.github/workflows/factory-smoke-test.yml): compila la plantilla en cada actualización.
+- [`docs/releases.md`](docs/releases.md): publicación descargable sin artifacts
+  de GitHub Actions.
 - [`docs`](docs): arquitectura, proceso, firma y diagnóstico.
 
 ## Contrato de estabilidad v1
@@ -61,3 +65,7 @@ La plantilla incluye una clave pública de desarrollo estable. Permite instalar 
 ## Costos
 
 La Factory usa herramientas gratuitas y minutos de GitHub Actions incluidos en la cuenta. No activa servicios pagos.
+
+Los builds ordinarios verifican el APK dentro del runner y no lo suben como
+artifact. Sólo las entregas solicitadas se conservan como assets de GitHub
+Releases junto con su SHA-256.

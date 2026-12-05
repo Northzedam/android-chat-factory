@@ -26,6 +26,12 @@ Verificar la matriz documentada en el README. `AGP 8.7.3` usa `Gradle 8.9` y Jav
 
 Revisar primero la línea de `aapt2`, luego referencias `R.*`, nombres XML y existencia de recursos. No instalar dependencias para resolver errores de recursos locales.
 
-## APK no publicado
+## APK no generado
 
-Confirmar que `assembleDebug` terminó y que existe `app/build/outputs/apk/debug/app-debug.apk`. La acción de artifact debe usar una ruta relativa al checkout, no al `working-directory` del paso anterior.
+Confirmar que `assembleDebug` terminó y que existe `app/build/outputs/apk/debug/app-debug.apk`.
+
+## Release sin APK
+
+No habilitar artifacts de Actions como solución. Revisar el paso de
+`gh release upload`, los permisos `contents: write`, la coincidencia entre el
+tag `vX.Y.Z` y `versionName`, y que el workflow se ejecutó sobre `main`.
