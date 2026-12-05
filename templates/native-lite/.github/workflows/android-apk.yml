@@ -17,3 +17,4 @@ jobs:
     uses: Northzedam/android-chat-factory/.github/workflows/build-android.yml@main
     with:
       artifact_name: factory-sample-debug-apk
+      upload_artifact: false

@@ -19,3 +19,4 @@ jobs:
     with:
       project_path: templates/native-lite
       artifact_name: factory-smoke-apk
+      upload_artifact: false

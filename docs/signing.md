@@ -16,7 +16,13 @@ Los repositorios de aplicaciones personales deberían ser privados, aunque la cl
 
 ## Versionado
 
-En GitHub Actions, `versionCode` toma `GITHUB_RUN_NUMBER`. En compilaciones fuera de CI usa `1`. El nombre visible de versión permanece definido en `app/build.gradle`.
+En GitHub Actions, `versionCode` se calcula como `1_000_000 + GITHUB_RUN_NUMBER`.
+En compilaciones fuera de CI usa `1_000_001`. El nombre visible de versión
+permanece definido en `app/build.gradle` y debe incrementarse antes de cada APK
+entregable.
+
+El tag de la GitHub Release debe coincidir exactamente con `versionName`: el
+tag `v1.2.3` corresponde a `versionName '1.2.3'`.
 
 ## Producción
 

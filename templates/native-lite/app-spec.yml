@@ -21,6 +21,8 @@ design:
 build:
   workflow: Northzedam/android-chat-factory/.github/workflows/build-android.yml@main
   artifact_name: factory-sample-debug-apk
+  upload_actions_artifact: false
+  delivery: github-release
   signing: public-development-key
 
 requirements:
